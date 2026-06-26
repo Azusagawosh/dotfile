@@ -1,0 +1,9 @@
+{
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilotcli:claude-haiku-4.5",
+  "claude-code.apiBase": "http://localhost:20128/v1",
+  "claude-code.model": "claude-opus-4.5",
+  "claude-code.apiKey": "dummy",
+  "claude-code.bypassAuth": true,
+  "claudeCode.preferredLocation": "panel"
+}

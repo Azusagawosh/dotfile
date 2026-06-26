@@ -1,0 +1,43 @@
+#!/bin/bash
+
+# ============================================
+# Claude Code + OmniRoute + Kiro AI
+# Модель: auto/best-coding
+# ============================================
+
+# Твой API-ключ OmniRoute
+OMNIROUTE_KEY="sk-f533a40bdb63c921-bff735-ee8b9b35"
+OMNIROUTE_URL="http://localhost:20128"
+
+# ============================================
+# 1. Запускаем OmniRoute (если не запущен)
+# ============================================
+
+echo "🔍 Проверяем OmniRoute..."
+
+if curl -s --max-time 2 "$OMNIROUTE_URL" > /dev/null 2>&1; then
+    echo "✅ OmniRoute уже запущен на порту 20128"
+else
+    echo "🚀 Запускаем OmniRoute в фоне..."
+    nohup omniroute > ~/omniroute.log 2>&1 &
+    echo "⏳ Ожидаем запуска (5 секунд)..."
+    sleep 5
+    echo "✅ OmniRoute запущен"
+fi
+
+echo ""
+
+# ============================================
+# 2. Запускаем Claude Code
+# ============================================
+
+export ANTHROPIC_AUTH_TOKEN="$OMNIROUTE_KEY"
+export ANTHROPIC_BASE_URL="$OMNIROUTE_URL/v1"
+export ANTHROPIC_MODEL="auto/best-coding"
+
+echo "🚀 Запуск Claude Code"
+echo "📡 Модель: $ANTHROPIC_MODEL (автоматический выбор Kiro)"
+echo "🔗 API: $ANTHROPIC_BASE_URL"
+echo ""
+
+/home/azusagawa/.nvm/versions/node/v22.22.2/bin/claude "$@"
